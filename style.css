@@ -1,0 +1,359 @@
+/* === ПЕРЕМЕННЫЕ И БАЗОВЫЕ НАСТРОЙКИ === */
+:root {
+    /* Цветовая схема в стиле боевика 90-х */
+    --accent-red: #ff0000;
+    --accent-yellow: #ffcc00;
+    --accent-blue: #0066cc;
+    --bg-dark: #1a1a1a;
+    --bg-light: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-muted: #888888;
+    --border-color: #444444;
+}
+
+/* Сброс стандартных стилей */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основные стили body */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    background-image: 
+        linear-gradient(45deg, var(--bg-light) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--bg-light) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--bg-light) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--bg-light) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* Контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: rgba(26, 26, 26, 0.9);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+/* Шапка */
+.movie-header {
+    text-align: center;
+    padding: 30px 0;
+    border-bottom: 3px solid var(--accent-yellow);
+    margin-bottom: 30px;
+}
+
+.movie-header h1 {
+    color: var(--accent-yellow);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.tagline {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* Навигация */
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 2px solid var(--accent-blue);
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    background: var(--bg-light);
+}
+
+.main-nav a:hover {
+    background: var(--accent-blue);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Секции контента */
+.content-section {
+    background: var(--bg-light);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-red);
+}
+
+.content-section h2 {
+    color: var(--accent-yellow);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+/* Сетка информации */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+}
+
+.label {
+    color: var(--accent-yellow);
+    font-weight: bold;
+}
+
+.value {
+    color: var(--text-primary);
+}
+
+/* Списки */
+.actors-list {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.actors-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.reasons-list {
+    margin-left: 20px;
+    color: var(--text-secondary);
+}
+
+.reasons-list li {
+    margin: 10px 0;
+    padding-left: 10px;
+}
+
+/* Постер */
+.poster-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.movie-poster {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 3px solid var(--accent-yellow);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Ссылки */
+.links-container {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.external-link {
+    color: var(--accent-red);
+    text-decoration: none;
+    padding: 10px 15px;
+    border: 2px solid var(--accent-red);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.external-link:hover {
+    background: var(--accent-red);
+    color: white;
+}
+
+.link-button {
+    display: inline-block;
+    background: var(--accent-blue);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin: 10px 0;
+    transition: transform 0.3s ease;
+}
+
+.link-button:hover {
+    transform: translateY(-2px);
+    background: #0055aa;
+}
+
+.link-arrow {
+    color: var(--accent-yellow);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Видео */
+.video-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.movie-trailer {
+    border-radius: 10px;
+    border: 2px solid var(--accent-blue);
+    max-width: 100%;
+}
+
+/* Таблица */
+.box-office-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.box-office-table th,
+.box-office-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.box-office-table th {
+    background: var(--accent-blue);
+    color: white;
+}
+
+.box-office-table tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Цитата */
+.movie-quote {
+    background: rgba(255, 204, 0, 0.1);
+    border-left: 4px solid var(--accent-yellow);
+    padding: 20px;
+    margin: 20px 0;
+    font-style: italic;
+    color: var(--text-secondary);
+    border-radius: 0 8px 8px 0;
+}
+
+/* Форма */
+.review-form {
+    max-width: 600px;
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--accent-yellow);
+    font-weight: bold;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 16px;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+}
+
+.form-textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.submit-button {
+    background: linear-gradient(45deg, var(--accent-red), var(--accent-yellow));
+    color: black;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+}
+
+/* Футер */
+.site-footer {
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+    border-top: 2px solid var(--accent-red);
+    color: var(--text-muted);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .movie-header h1 {
+        font-size: 2rem;
+    }
+    
+    .main-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .main-nav a {
+        width: 200px;
+        text-align: center;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .links-container {
+        flex-direction: column;
+    }
+    
+    .movie-trailer {
+        width: 100%;
+        height: auto;
+    }
+}
